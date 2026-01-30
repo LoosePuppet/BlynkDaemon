@@ -15,13 +15,13 @@
 const char *argp_program_version = "argp-ex2 1.0";
 const char *argp_program_bug_address = "<bug-gnu-utils@gnu.org>";
 static char doc[] = "Daemon_argument_handler";
-static char args_doc[] = "DeviceID Device_Secret ProductID";
+static char args_doc[] = "TemplateID AuthToken Template_Name";
 
 static struct argp_option options[] = {
     {"daemon", 'd', 0, 0, "Turns the program into a daemon" },
-    {"device-id", 'i', "DeviceID", 0, "Device ID to connect to Blynk"},
-    {"secret", 's', "DeviceSecret", 0, "Device secret to connect to Blynk"},
-    {"product-id", 'p', "ProductID", 0, "Product ID"},
+    {"template-id", 'i', "TemplateID", 0, "Blynk Template ID"},
+    {"secret", 's', "AuthToken", 0, "Device auth token to connect to Blynk"},
+    {"template-name", 'p', "TemplateName", 0, "Template Name"},
     { 0 }
 };
 
