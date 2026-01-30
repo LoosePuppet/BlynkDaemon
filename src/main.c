@@ -18,8 +18,8 @@ static char args_doc[] = "DeviceID Device_Secret ProductID";
 
 static struct argp_option options[] = {
     {"daemon", 'd', 0, 0, "Turns the program into a daemon" },
-    {"device-id", 'i', "DeviceID", 0, "Device ID to connect to Tuya"},
-    {"secret", 's', "DeviceSecret", 0, "Device secret to connect to Tuya"},
+    {"device-id", 'i', "DeviceID", 0, "Device ID to connect to Blynk"},
+    {"secret", 's', "DeviceSecret", 0, "Device secret to connect to Blynk"},
     {"product-id", 'p', "ProductID", 0, "Product ID"},
     { 0 }
 };

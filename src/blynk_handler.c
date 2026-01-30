@@ -26,7 +26,7 @@ int blynk_connect(const struct arguments arguments, struct mosquitto *client)
     int ret;
     mosquitto_connect_callback_set(client, on_connnected);
     mosquitto_disconnect_callback_set(client, on_disconnect);
-    mosquitto_message_callback_set(client, message_callback);
+    mosquitto_message_callback_set(client, on_message);
 
     mosquitto_username_pw_set(client, "device", arguments.auth_token);
 
@@ -63,9 +63,9 @@ void running(struct mosquitto *client, const char *devID)
             /*format_ulong(tot_ram, "t_ram", info.totalram);
             format_ulong(f_ram, "f_ram", info.freeram);
             format_ulong(uptime, "uptime", info.uptime);*/
-            int len1 = snprintf(tot_ram, sizeof(tot_ram), "%lu", info.totalram/100);
-            int len2 = snprintf(f_ram, sizeof(f_ram), "%lu", info.freeram/100000);
-            int len3 = snprintf(uptime, sizeof(uptime), "%lu", info.uptime/100000);
+            int len1 = snprintf(tot_ram, sizeof(tot_ram), "%lu", info.totalram);
+            int len2 = snprintf(f_ram, sizeof(f_ram), "%lu", info.freeram);
+            int len3 = snprintf(uptime, sizeof(uptime), "%lu", info.uptime);
             //printf("Total ram: %s\n", tot_ram);
             mosquitto_publish(client, NULL, "ds/TotalRam", len1, tot_ram, 0, false);
             mosquitto_publish(client, NULL, "ds/FreeRam", len2, f_ram, 0, false);
@@ -93,7 +93,7 @@ void running(struct mosquitto *client, const char *devID)
                 //syslog(LOG_INFO, "Sending CPU usage");
                 //format_long_double(cpuC, "cpu", cpu);
                 int len = snprintf(cpuC, sizeof(cpuC), "%Lf", cpu);
-                mosquitto_publish(client, NULL, "ds/CPU", len, cpuC, 0, false);
+                //mosquitto_publish(client, NULL, "ds/CPU", len, cpuC, 0, false);
                 //tuyalink_thing_property_report(client, devID, cpuC);
             }
         }
