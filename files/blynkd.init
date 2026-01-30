@@ -1,0 +1,33 @@
+#!/bin/sh /etc/rc.common
+
+USE_PROCD=1
+
+start_service() {
+    local enabled
+    local devID
+    local devSec
+    local prodID
+
+    config_load 'blynkd'
+    config_get enabled daemon 'enable' '0'
+    config_get devID daemon 'template_id' '-'
+    config_get devSec daemon 'auth_token' '-'
+    config_get prodID daemon 'template_name' '-'
+
+    if [ "$enabled" -eq 1 ]; then
+        procd_open_instance
+        procd_set_param command /usr/bin/blynkd -i $devID -s $devSec -p $prodID
+        procd_set_param pidfile /var/run/blynkd.pid
+        procd_set_param file /etc/config/blynkd
+        procd_close_instance
+    fi
+}
+
+service_triggers() {
+    procd_add_reload_trigger 'blynkd'
+}
+
+reload_service() {
+    stop
+    start
+}
