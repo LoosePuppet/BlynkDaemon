@@ -7,6 +7,8 @@
 
 #include <mosquitto.h>
 
+#include "blynkmqtt.h"
+
 #include "become_daemon.h"
 #include "argument_handler.h"
 #include "blynk_handler.h"
@@ -62,8 +64,11 @@ int main(int argc, char **argv)
         }
         syslog(LOG_INFO, "Started as a daemon");
     }
-    
-    struct mosquitto *mosq;
+    struct blynk_mqtt *blynk = (struct blynk_mqtt *)malloc(sizeof(struct blynk_mqtt));
+    blynk_init(blynk);
+    blynk_start(arguments, blynk);
+    running(blynk, arguments.template_name);
+    /*struct mosquitto *mosq;
 
     mosquitto_lib_init();
 
@@ -83,7 +88,10 @@ int main(int argc, char **argv)
         mosquitto_loop_stop(mosq, false);
     }
     mosquitto_destroy(mosq);
-    mosquitto_lib_cleanup();
+    mosquitto_lib_cleanup();*/
+    blynk_cleanup(blynk);
+    free(blynk);
+    syslog(LOG_INFO, "Exiting program");
     closelog();
     /*free(arguments.device_id);
     free(arguments.device_secret);

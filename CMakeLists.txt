@@ -2,7 +2,7 @@ cmake_minimum_required( VERSION 3.8.0 )
 project(BlynkDaemon)
 
 set(DAEMON_NAME "blynkd")
-#set(SDK_DIR "${CMAKE_CURRENT_LIST_DIR}/../Tuya/tuya-iot-core-sdk/")
+set(SDK_DIR "${CMAKE_CURRENT_LIST_DIR}/../blynkmqttlib/")
 set(INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}/include")
 set(SRC_DIR "${CMAKE_CURRENT_LIST_DIR}/src")
 
@@ -18,15 +18,15 @@ add_executable(
 )
 
 #include_directories("${SDK_DIR}/interface")
-#include_directories("${SDK_DIR}/include")
+include_directories("${SDK_DIR}/include")
 #include_directories("${SDK_DIR}/utils")
 
-#link_directories("${SKD_DIR}/build/lib")
+link_directories("${SKD_DIR}/build/")
 
 target_link_libraries(
     ${DAEMON_NAME}
     PUBLIC
-        mosquitto
+        blynkmqtt
 )
 
 target_include_directories(
@@ -36,6 +36,6 @@ target_include_directories(
         ${CMAKE_CURRENT_LIST_DIR}
 )
 
-include(GNUInstallDirs)
+#include(GNUInstallDirs)
 
-install(TARGETS ${DEAMON_NAME} DESTINATION ${CMAKE_INSTALL_FULL_BINDIR})
+#install(TARGETS ${DEAMON_NAME} DESTINATION ${CMAKE_INSTALL_FULL_BINDIR})

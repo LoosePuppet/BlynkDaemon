@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "message_actions.h"
-#include <cjson/cJSON.h>
+//#include <cjson/cJSON.h>
 
 /*
 typedef void (* FunctionPointer)(const tuyalink_message_t *msg);
