@@ -72,8 +72,10 @@ void running(struct blynk_mqtt *blynk, const char *devID)
             int len1 = snprintf(tot_ram, sizeof(tot_ram), "%lu", info.totalram);
             int len2 = snprintf(f_ram, sizeof(f_ram), "%lu", info.freeram);
             int len3 = snprintf(uptime, sizeof(uptime), "%lu", info.uptime);
-            printf("Total ram: %s\n", tot_ram);
+            //printf("Total ram: %s\n", tot_ram);
             blynk_send(blynk, "ds/TotalRam", len1, tot_ram);
+            blynk_send(blynk, "ds/FreeRam", len2, f_ram);
+            blynk_send(blynk, "ds/Uptime", len3, uptime);
             /*mosquitto_publish(client, NULL, "ds/TotalRam", len1, tot_ram, 0, false);
             mosquitto_publish(client, NULL, "ds/FreeRam", len2, f_ram, 0, false);
             mosquitto_publish(client, NULL, "ds/Uptime", len3, uptime, 0, false);*/
@@ -100,7 +102,6 @@ void running(struct blynk_mqtt *blynk, const char *devID)
                 //syslog(LOG_INFO, "Sending CPU usage");
                 //format_long_double(cpuC, "cpu", cpu);
                 int len = snprintf(cpuC, sizeof(cpuC), "%Lf", cpu);
-                printf("CPU: %s\n", cpuC);
                 blynk_send(blynk, "ds/CPU", len, cpuC);
                 //mosquitto_publish(client, NULL, "ds/CPU", len, cpuC, 0, false);
                 //tuyalink_thing_property_report(client, devID, cpuC);
